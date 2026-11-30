@@ -6,9 +6,6 @@ void encode_rel(instr_t* instruction) {
         return;
     }
 
-    const size_t label_index = get_label_index(instruction->operands[0].label);
-    const size_t this_index = instruction->operands[0].this_index;
-
     if (instruction->kind == JMP || instruction->kind == CALL) {
         instruction->binary_index += 4;
     }
