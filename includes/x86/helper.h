@@ -96,6 +96,7 @@ static jitcode_t* casmjit_internal_helper_jitcode_ptr;
         PSEUDO_LABEL,                                                          \
         (operand_t[4]) {                                                       \
             [0] = (operand_t) { .kind = OPK_PSEUDO, .pseudo_data = #name },    \
+            [1] = (operand_t) { .kind = OPK_LABEL, .label = label_##name },    \
         }                                                                      \
     );
 

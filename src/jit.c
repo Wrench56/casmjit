@@ -1,3 +1,5 @@
+#include <assert.h>
+
 #include "jit.h"
 #include "xmem.h"
 
@@ -24,7 +26,12 @@ labelid_t jitcode_emit(
     labelid_t lid = 0;
 
     if (kind == PSEUDO_LABEL) {
-        labelid_t label = create_label();
+        assert(
+            ops != NULL && ops[1].kind == OPK_LABEL &&
+            "PSEUDO_LABEL requires a label id in ops[1]!"
+        );
+        labelid_t label = ops[1].label;
+
         instruction.kind = PSEUDO_LABEL;
         instruction.label = label;
         lid = label;
