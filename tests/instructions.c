@@ -342,3 +342,132 @@ KRITIC_TEST(instruction, ret) {
     to_instr(RET, zo_ops, &instr);
     KRITIC_ASSERT_EQ(0, memcmp(out, instr.binary, instr.binary_index));
 }
+
+KRITIC_TEST(instructions, cmp) {
+    instr_t instr = { 0 };
+
+    const operand_t ops_rr64[4] = {
+        { .kind = OPK_REG, .reg = REG_RAX },
+        { .kind = OPK_REG, .reg = REG_RBX },
+    };
+    const uint8_t out_rr64[] = {
+        0x48, 0x39, 0xD8, 0x00, 0x00, 0x00, 0x00, 0x00,
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    };
+    to_instr(CMP, ops_rr64, &instr);
+    KRITIC_ASSERT_EQ(0, memcmp(out_rr64, instr.binary, instr.binary_index));
+
+    const operand_t ops_mi8[4] = {
+        { .kind = OPK_REG, .reg = REG_RBX },
+        { .kind = OPK_IMM, .immediate = 0x0 },
+    };
+    const uint8_t out_mi8[] = {
+        0x48, 0x83, 0xFB, 0x00, 0x00, 0x00, 0x00, 0x00,
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    };
+    to_instr(CMP, ops_mi8, &instr);
+    KRITIC_ASSERT_EQ(0, memcmp(out_mi8, instr.binary, instr.binary_index));
+
+    const operand_t ops_mi32[4] = {
+        { .kind = OPK_REG, .reg = REG_RBX },
+        { .kind = OPK_IMM, .immediate = 0x4D2 },
+    };
+    const uint8_t out_mi32[] = {
+        0x48, 0x81, 0xFB, 0xD2, 0x04, 0x00, 0x00, 0x00,
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    };
+    to_instr(CMP, ops_mi32, &instr);
+    KRITIC_ASSERT_EQ(0, memcmp(out_mi32, instr.binary, instr.binary_index));
+
+    const operand_t ops_acc32[4] = {
+        { .kind = OPK_REG, .reg = REG_RAX },
+        { .kind = OPK_IMM, .immediate = 0x4D2 },
+    };
+    const uint8_t out_acc32[] = {
+        0x48, 0x3D, 0xD2, 0x04, 0x00, 0x00, 0x00, 0x00,
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    };
+    to_instr(CMP, ops_acc32, &instr);
+    KRITIC_ASSERT_EQ(0, memcmp(out_acc32, instr.binary, instr.binary_index));
+
+    const operand_t ops_rr8[4] = {
+        { .kind = OPK_REG, .reg = REG_AL },
+        { .kind = OPK_REG, .reg = REG_BL },
+    };
+    const uint8_t out_rr8[] = { 0x40, 0x38, 0xD8 };
+    to_instr(CMP, ops_rr8, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 3, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_rr8, instr.binary, instr.binary_index));
+
+    const operand_t ops_rr16[4] = {
+        { .kind = OPK_REG, .reg = REG_AX },
+        { .kind = OPK_REG, .reg = REG_BX },
+    };
+    const uint8_t out_rr16[] = { 0x66, 0x40, 0x39, 0xD8 };
+    to_instr(CMP, ops_rr16, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 4, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_rr16, instr.binary, instr.binary_index));
+
+    const operand_t ops_rr32[4] = {
+        { .kind = OPK_REG, .reg = REG_EAX },
+        { .kind = OPK_REG, .reg = REG_EBX },
+    };
+    const uint8_t out_rr32[] = { 0x40, 0x39, 0xD8 };
+    to_instr(CMP, ops_rr32, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 3, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_rr32, instr.binary, instr.binary_index));
+
+    const operand_t ops_mi8_8[4] = {
+        { .kind = OPK_REG, .reg = REG_BL },
+        { .kind = OPK_IMM, .immediate = 5 },
+    };
+    const uint8_t out_mi8_8[] = { 0x40, 0x80, 0xFB, 0x05 };
+    to_instr(CMP, ops_mi8_8, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 4, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_mi8_8, instr.binary, instr.binary_index));
+
+    const operand_t ops_mi16_8[4] = {
+        { .kind = OPK_REG, .reg = REG_BX },
+        { .kind = OPK_IMM, .immediate = 5 },
+    };
+    const uint8_t out_mi16_8[] = { 0x66, 0x40, 0x83, 0xFB, 0x05 };
+    to_instr(CMP, ops_mi16_8, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 5, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_mi16_8, instr.binary, instr.binary_index));
+
+    const operand_t ops_mi16_16[4] = {
+        { .kind = OPK_REG, .reg = REG_BX },
+        { .kind = OPK_IMM, .immediate = 0x4D2 },
+    };
+    const uint8_t out_mi16_16[] = { 0x66, 0x40, 0x81, 0xFB, 0xD2, 0x04 };
+    to_instr(CMP, ops_mi16_16, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 6, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_mi16_16, instr.binary, instr.binary_index));
+
+    const operand_t ops_mi32_8[4] = {
+        { .kind = OPK_REG, .reg = REG_EBX },
+        { .kind = OPK_IMM, .immediate = 5 },
+    };
+    const uint8_t out_mi32_8[] = { 0x40, 0x83, 0xFB, 0x05 };
+    to_instr(CMP, ops_mi32_8, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 4, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_mi32_8, instr.binary, instr.binary_index));
+
+    const operand_t ops_acc8[4] = {
+        { .kind = OPK_IMM, .immediate = 5 },
+        { .kind = OPK_NULL },
+    };
+    const uint8_t out_acc8[] = { 0x40, 0x3C, 0x05 };
+    to_instr(CMP, ops_acc8, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 3, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_acc8, instr.binary, instr.binary_index));
+
+    const operand_t ops_acc16[4] = {
+        { .kind = OPK_IMM, .immediate = 0x4D2 },
+        { .kind = OPK_NULL },
+    };
+    const uint8_t out_acc16[] = { 0x66, 0x40, 0x3D, 0xD2, 0x04 };
+    to_instr(CMP, ops_acc16, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 5, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_acc16, instr.binary, instr.binary_index));
+}
