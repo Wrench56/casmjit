@@ -57,8 +57,18 @@ static int32_t resolve_offset(
 
     size_t start;
     size_t stop;
+
+    /*
+     * rel is counted from the end of the jump instruction!
+     *
+     * As such, forward (if branch) should skip the jump
+     * instruction (index_instr + 1) because the core
+     * is already past it.
+     * Backward (else branch) should include the jump
+     * instruction (index_instr).
+     */
     if (index_instr < index_label) {
-        start = index_instr;
+        start = index_instr + 1;
         stop = index_label;
     } else {
         start = index_label;
