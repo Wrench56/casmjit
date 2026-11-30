@@ -107,6 +107,16 @@ const operand_t zo_ops[4] = {
     },
 };
 
+const operand_t d_ops[4] = {
+    {
+        .kind = OPK_LABEL,
+        .label = 1,
+    },
+    {
+        .kind = OPK_NULL,
+    },
+};
+
 KRITIC_TEST(instructions, add) {
     instr_t instr = { 0 };
 
@@ -470,4 +480,89 @@ KRITIC_TEST(instructions, cmp) {
     to_instr(CMP, ops_acc16, &instr);
     KRITIC_ASSERT_EQ((uint32_t) 5, (uint32_t) instr.binary_index);
     KRITIC_ASSERT_EQ(0, memcmp(out_acc16, instr.binary, instr.binary_index));
+}
+
+KRITIC_TEST(instructions, jcc) {
+    instr_t instr = { 0 };
+
+    const uint8_t out_jo[] = { 0x0F, 0x80, 0x00, 0x00, 0x00, 0x00 };
+    const uint8_t out_jno[] = { 0x0F, 0x81, 0x00, 0x00, 0x00, 0x00 };
+    const uint8_t out_jb[] = { 0x0F, 0x82, 0x00, 0x00, 0x00, 0x00 };
+    const uint8_t out_jae[] = { 0x0F, 0x83, 0x00, 0x00, 0x00, 0x00 };
+    const uint8_t out_je[] = { 0x0F, 0x84, 0x00, 0x00, 0x00, 0x00 };
+    const uint8_t out_jne[] = { 0x0F, 0x85, 0x00, 0x00, 0x00, 0x00 };
+    const uint8_t out_jbe[] = { 0x0F, 0x86, 0x00, 0x00, 0x00, 0x00 };
+    const uint8_t out_ja[] = { 0x0F, 0x87, 0x00, 0x00, 0x00, 0x00 };
+    const uint8_t out_js[] = { 0x0F, 0x88, 0x00, 0x00, 0x00, 0x00 };
+    const uint8_t out_jns[] = { 0x0F, 0x89, 0x00, 0x00, 0x00, 0x00 };
+    const uint8_t out_jp[] = { 0x0F, 0x8A, 0x00, 0x00, 0x00, 0x00 };
+    const uint8_t out_jnp[] = { 0x0F, 0x8B, 0x00, 0x00, 0x00, 0x00 };
+    const uint8_t out_jl[] = { 0x0F, 0x8C, 0x00, 0x00, 0x00, 0x00 };
+    const uint8_t out_jge[] = { 0x0F, 0x8D, 0x00, 0x00, 0x00, 0x00 };
+    const uint8_t out_jle[] = { 0x0F, 0x8E, 0x00, 0x00, 0x00, 0x00 };
+    const uint8_t out_jg[] = { 0x0F, 0x8F, 0x00, 0x00, 0x00, 0x00 };
+
+    to_instr(JO, d_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 6, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_jo, instr.binary, instr.binary_index));
+
+    to_instr(JNO, d_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 6, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_jno, instr.binary, instr.binary_index));
+
+    to_instr(JB, d_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 6, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_jb, instr.binary, instr.binary_index));
+
+    to_instr(JAE, d_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 6, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_jae, instr.binary, instr.binary_index));
+
+    to_instr(JE, d_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 6, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_je, instr.binary, instr.binary_index));
+
+    to_instr(JNE, d_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 6, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_jne, instr.binary, instr.binary_index));
+
+    to_instr(JBE, d_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 6, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_jbe, instr.binary, instr.binary_index));
+
+    to_instr(JA, d_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 6, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_ja, instr.binary, instr.binary_index));
+
+    to_instr(JS, d_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 6, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_js, instr.binary, instr.binary_index));
+
+    to_instr(JNS, d_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 6, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_jns, instr.binary, instr.binary_index));
+
+    to_instr(JP, d_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 6, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_jp, instr.binary, instr.binary_index));
+
+    to_instr(JNP, d_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 6, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_jnp, instr.binary, instr.binary_index));
+
+    to_instr(JL, d_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 6, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_jl, instr.binary, instr.binary_index));
+
+    to_instr(JGE, d_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 6, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_jge, instr.binary, instr.binary_index));
+
+    to_instr(JLE, d_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 6, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_jle, instr.binary, instr.binary_index));
+
+    to_instr(JG, d_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) 6, (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_jg, instr.binary, instr.binary_index));
 }
