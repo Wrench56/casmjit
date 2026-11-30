@@ -105,6 +105,7 @@ typedef struct {
             operand_t operands[INSTR_MAX_OPERANDS];
         };
         struct {
+            /* This union struct is used for pseudo-instructions only! */
             labelid_t label;
             const char* name;
         };

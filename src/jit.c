@@ -76,7 +76,7 @@ void jitcode_assemble(jitcode_t* jitcode) {
             int32_t offset = resolve_offset(
                 jitcode->codebuf.data,
                 index,
-                get_label_index(instruction->label)
+                get_label_index(instruction->operands[0].label)
             );
 
             encode_pass2_rel(instruction, offset);
