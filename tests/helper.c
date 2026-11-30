@@ -49,3 +49,41 @@ KRITIC_TEST(helper, x86_branch) {
 
     FREECODE(code);
 }
+
+KRITIC_TEST(helper, x86_cmp_branch_loop) {
+    const uint8_t out[] = {
+        0x53,                                     /* push rbx      */
+        0x48, 0xC7, 0xC3, 0x08, 0x00, 0x00, 0x00, /* mov rbx, 8    */
+        0x48, 0x83, 0xC3, 0xFF,                   /* add rbx, -1   */
+        0x48, 0x83, 0xFB, 0x00,                   /* cmp rbx, 0    */
+        0x0F, 0x85, 0xF2, 0xFF, 0xFF, 0xFF,       /* jne loop      */
+        0x5B,                                     /* pop rbx       */
+        0x0F, 0xAE, 0xE8,                         /* lfence        */
+        0x48, 0x31, 0xC0,                         /* xor rax, rax  */
+        0xC3,                                     /* ret           */
+    };
+
+    INITCODE(code);
+    INITLABEL(loop);
+
+    jPUSH(RBX);
+    jMOV(RBX, IMM(8));
+    jLABEL(loop);
+    jADD(RBX, IMM(-1));
+    jCMP(RBX, IMM(0));
+    jJNE(LABEL(loop));
+    jPOP(RBX);
+    jLFENCE();
+    jXOR(RAX, RAX);
+    jRET();
+
+    FINICODE();
+    JITCODE_DUMP(&code);
+
+    KRITIC_ASSERT_EQ(0, memcmp(code.codepages, out, code.codesize));
+
+    /* The loop must terminate and return 0! */
+    KRITIC_ASSERT_EQ((uint64_t) 0, jitcode_execute(&code));
+
+    FREECODE(code);
+}
