@@ -32,6 +32,7 @@ labelid_t jitcode_emit(
         if (ops != NULL && ops[0].kind == OPK_PSEUDO) {
             instruction.name = ops[0].pseudo_data;
         }
+        add_label_mark(prog->codebuf.size / sizeof(instr_t), label);
     } else {
         to_instr(kind, ops, &instruction);
     }
