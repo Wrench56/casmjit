@@ -90,7 +90,7 @@ void jitcode_assemble(jitcode_t* jitcode) {
     instr_t* instruction = &jitcode->codebuf.data[index];
     while (instruction->kind != PSEUDO_NULL) {
         jitcode->codesize += instruction->binary_index;
-        if (instruction->kind == JMP || instruction->kind == CALL) {
+        if (instruction->kind != PSEUDO_LABEL && instruction->form->form == D) {
             int32_t offset = resolve_offset(
                 jitcode->codebuf.data,
                 index,
