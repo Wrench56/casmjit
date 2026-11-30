@@ -27,5 +27,6 @@ size_t get_label_index(labelid_t labelid) {
         }
     }
 
+    assert(0 && "Label was never placed!");
     return 0;
 }
