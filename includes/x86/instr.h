@@ -117,5 +117,6 @@ void to_instr(
     const operand_t operands[INSTR_MAX_OPERANDS],
     instr_t* instr
 );
+void encode_instr(instr_t* instr);
 
 #endif // CASMJIT_X86_INSTR_H
