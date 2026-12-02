@@ -668,3 +668,31 @@ KRITIC_TEST(instructions, test) {
     );
     KRITIC_ASSERT_EQ(0, memcmp(out_ri32, instr.binary, instr.binary_index));
 }
+
+KRITIC_TEST(instructions, or) {
+    instr_t instr = { 0 };
+
+    const uint8_t out_rr[] = { 0x48, 0x09, 0xD8 };
+    const uint8_t out_rm[] = { 0x48, 0x0B, 0x03 };
+    const uint8_t out_ri8[] = { 0x48, 0x83, 0xC8, 0x10 };
+    const uint8_t out_ri32[] = { 0x48, 0x0D, 0xAF, 0x00, 0x00, 0x00 };
+
+    to_instr(OR, rr_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) sizeof(out_rr), (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_rr, instr.binary, instr.binary_index));
+
+    to_instr(OR, rm_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) sizeof(out_rm), (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_rm, instr.binary, instr.binary_index));
+
+    to_instr(OR, ri8_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) sizeof(out_ri8), (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_ri8, instr.binary, instr.binary_index));
+
+    to_instr(OR, ri32_ops, &instr);
+    KRITIC_ASSERT_EQ(
+        (uint32_t) sizeof(out_ri32),
+        (uint32_t) instr.binary_index
+    );
+    KRITIC_ASSERT_EQ(0, memcmp(out_ri32, instr.binary, instr.binary_index));
+}
