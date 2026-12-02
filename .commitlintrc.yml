@@ -22,6 +22,7 @@ rules:
       - commitlint
       - license
       - isa/x86
+      - isa/x86/opt
       - utils
       - codegen
       - xmem
