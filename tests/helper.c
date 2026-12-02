@@ -56,7 +56,7 @@ KRITIC_TEST(helper, x86_cmp_branch_loop) {
         0x48, 0xC7, 0xC3, 0x08, 0x00, 0x00, 0x00, /* mov rbx, 8    */
         0x48, 0x83, 0xC3, 0xFF,                   /* add rbx, -1   */
         0x48, 0x83, 0xFB, 0x00,                   /* cmp rbx, 0    */
-        0x0F, 0x85, 0xF2, 0xFF, 0xFF, 0xFF,       /* jne loop      */
+        0x75, 0xF6,                               /* jne loop      */
         0x5B,                                     /* pop rbx       */
         0x0F, 0xAE, 0xE8,                         /* lfence        */
         0x48, 0x31, 0xC0,                         /* xor rax, rax  */

@@ -3,6 +3,7 @@
 
 #include "jit.h"
 #include "label.h"
+#include "x86/opt/opt.h"
 #include "x86/regs.h"
 
 static jitcode_t* casmjit_internal_helper_jitcode_ptr;
@@ -107,5 +108,8 @@ static jitcode_t* casmjit_internal_helper_jitcode_ptr;
 #define FINICODE() jitcode_assemble(casmjit_internal_helper_jitcode_ptr);
 #define FREECODE(name) jitcode_free(&name);
 #define RUNCODE(name) jitcode_execute(&name);
+#define OPTSET(flags) casmjit_internal_helper_jitcode_ptr->opts = (flags);
+#define OPTENABLE(flags) casmjit_internal_helper_jitcode_ptr->opts |= (flags);
+#define OPTDISABLE(flags) casmjit_internal_helper_jitcode_ptr->opts &= ~(flags);
 
 #endif // CASMJIT_X86_HELPER_H

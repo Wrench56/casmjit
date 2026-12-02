@@ -4,9 +4,11 @@
 #include "xmem.h"
 
 #include "x86/encode/rel.h"
+#include "x86/opt/opt.h"
 
 void jitcode_init(jitcode_t* jitcode) {
     jitcode->codesize = 0;
+    jitcode->opts = OPT_DEFAULT;
     cb_reserve(&jitcode->codebuf, CB_DEFAULT_CAP * sizeof(instr_t));
 }
 
@@ -49,6 +51,9 @@ labelid_t jitcode_emit(
 }
 
 void jitcode_assemble(jitcode_t* jitcode) {
+    /* Optimizations don't handle nullinstr! */
+    opt_run(jitcode);
+
     instr_t nullinstr = { 0 };
     cb_add(&jitcode->codebuf, &nullinstr, sizeof(instr_t));
 
