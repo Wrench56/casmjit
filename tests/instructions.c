@@ -594,3 +594,33 @@ KRITIC_TEST(instructions, sub) {
     to_instr(SUB, ri32_ops, &instr);
     KRITIC_ASSERT_EQ(0, memcmp(out_ri32, instr.binary, instr.binary_index));
 }
+
+KRITIC_TEST(instructions, prefetch) {
+    instr_t instr = { 0 };
+
+    const uint8_t out_t0[] = { 0x0F, 0x18, 0x08 };
+    const uint8_t out_t1[] = { 0x0F, 0x18, 0x10 };
+    const uint8_t out_t2[] = { 0x0F, 0x18, 0x18 };
+    const uint8_t out_nta[] = { 0x0F, 0x18, 0x00 };
+    const uint8_t out_w[] = { 0x0F, 0x0D, 0x08 };
+
+    to_instr(PREFETCHT0, m_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) sizeof(out_t0), (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_t0, instr.binary, instr.binary_index));
+
+    to_instr(PREFETCHT1, m_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) sizeof(out_t1), (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_t1, instr.binary, instr.binary_index));
+
+    to_instr(PREFETCHT2, m_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) sizeof(out_t2), (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_t2, instr.binary, instr.binary_index));
+
+    to_instr(PREFETCHNTA, m_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) sizeof(out_nta), (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_nta, instr.binary, instr.binary_index));
+
+    to_instr(PREFETCHW, m_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) sizeof(out_w), (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_w, instr.binary, instr.binary_index));
+}
