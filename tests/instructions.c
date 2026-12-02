@@ -46,6 +46,17 @@ const operand_t rr_ops[4] = {
     }
 };
 
+const operand_t ri8_ops[4] = {
+    {
+        .kind = OPK_REG,
+        .reg = REG_RAX,
+    },
+    {
+        .kind = OPK_IMM,
+        .immediate = 0x10,
+    }
+};
+
 const operand_t ri32_ops[4] = {
     {
         .kind = OPK_REG,
@@ -623,4 +634,14 @@ KRITIC_TEST(instructions, prefetch) {
     to_instr(PREFETCHW, m_ops, &instr);
     KRITIC_ASSERT_EQ((uint32_t) sizeof(out_w), (uint32_t) instr.binary_index);
     KRITIC_ASSERT_EQ(0, memcmp(out_w, instr.binary, instr.binary_index));
+}
+
+KRITIC_TEST(instructions, shl) {
+    instr_t instr = { 0 };
+
+    const uint8_t out_ri8[] = { 0x48, 0xC1, 0xE0, 0x10 };
+
+    to_instr(SHL, ri8_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) sizeof(out_ri8), (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out_ri8, instr.binary, instr.binary_index));
 }
