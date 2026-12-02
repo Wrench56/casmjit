@@ -696,3 +696,13 @@ KRITIC_TEST(instructions, or) {
     );
     KRITIC_ASSERT_EQ(0, memcmp(out_ri32, instr.binary, instr.binary_index));
 }
+
+KRITIC_TEST(instructions, rdtsc) {
+    instr_t instr = { 0 };
+
+    const uint8_t out[] = { 0x0F, 0x31 };
+
+    to_instr(RDTSC, zo_ops, &instr);
+    KRITIC_ASSERT_EQ((uint32_t) sizeof(out), (uint32_t) instr.binary_index);
+    KRITIC_ASSERT_EQ(0, memcmp(out, instr.binary, instr.binary_index));
+}
